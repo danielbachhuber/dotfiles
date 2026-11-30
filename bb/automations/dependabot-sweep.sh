@@ -166,10 +166,13 @@ done < <(printf '%s\n' "$all_threads")
 
 # Dependabot writes two title shapes, and the package is the useful part of
 # both: a single bump ("bump jose from 6.2.8 to 6.2.10") and a grouped one
-# ("bump the sentry group across 1 directory with 2 updates"). Anything that
-# matches neither keeps its title, so an unrecognized shape is still legible.
+# ("bump the sentry group across 1 directory with 2 updates"). Some repos'
+# commit-message settings capitalize the verb ("Bump time from ..."), so that is
+# lowered first. Anything that matches neither shape keeps its title, so an
+# unrecognized shape is still legible.
 dependabot_package() {
   local title="${1#*): }"
+  case "$title" in "Bump "*) title="bump ${title#Bump }" ;; esac
   case "$title" in
     "bump the "*" group "*) title="${title#bump the }"; printf '%s group' "${title%% group *}" ;;
     "bump "*" from "*)      title="${title#bump }";     printf '%s' "${title%% from *}" ;;
@@ -287,8 +290,8 @@ others: gather the facts, assess the real impact on this codebase, and write the
 assessment to a draft file. Stop there. Do not post the comment, approve, or
 merge until I have read the draft and told you to.
 
-When you point me at that draft file, link it with its absolute path
-(/Users/danielb/projects/drafts/...), not a \"~\"-relative one — bb only
+When you point me at that draft file, link it with its absolute path,
+written out from the home directory, not a \"~\"-relative one — bb only
 renders absolute-path links as clickable.
 
 Once the PR has actually landed, this thread is done, so file it away yourself
