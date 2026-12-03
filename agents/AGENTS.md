@@ -12,6 +12,7 @@
 - Use approachable English without jargon or mannered prose and without assumed contextual references.
 - When explaining something to me, load the `explain-with-examples` skill.
 - Whenever you mention a GitHub issue, pull request, or milestone, in chat or in anything you write, give its full title and number as one link to its URL, every time, including passing mentions in the middle of a sentence. For example, `[Fix login redirect loop (#123)](https://github.com/owner/repo/issues/123)` or `[Internal Testing (milestone 4)](https://github.com/owner/repo/milestone/4)`. A bare `#123` or an unlinked milestone name isn't clickable and makes me look up what it is. Write the number as `owner/repo#123` when it's in a different repo from the one under discussion. Get the owner and repo from `gh repo view` or the git remote rather than guessing. An `/issues/<n>` URL redirects to the PR when the number is a PR. Read the title from `gh issue view`, `gh pr view`, or `gh api repos/<owner>/<repo>/milestones` rather than paraphrasing or shortening it.
+  - Exception: the issue reference at the top of a pull request description, such as `See https://github.com/owner/repo/issues/123` or `Fixes https://github.com/owner/repo/issues/123`, stays a bare URL. GitHub renders a bare issue URL with its title and status, and the repo's PR format expects it there. Keep existing bare links at the top as they are, and use the linked-title form everywhere else in the description.
 
 ## Pull Requests
 
