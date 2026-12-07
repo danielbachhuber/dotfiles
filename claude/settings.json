@@ -57,7 +57,8 @@
   "enabledPlugins": {
     "frontend-design@claude-plugins-official": true,
     "superpowers@claude-plugins-official": true,
-    "humanizer@humanizer": true
+    "humanizer@humanizer": true,
+    "claude-for-nonprofits@claude-for-nonprofits": false
   },
   "extraKnownMarketplaces": {
     "humanizer": {
